@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 외부 요청 0을 브라우저가 강제: 스크립트·스타일은 이 파일 안의 것만, 네트워크 연결(fetch 등) 금지 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- TODO(배포 전 확인): GitHub 사용자명·저장소 이름이 다르면 아래 주소의 "moonjun-hyeok/shortsrpm"을 모두 바꾸세요.
+     바꿀 곳: canonical, og:url, og:image, twitter:image, JSON-LD url, robots.txt, sitemap.xml -->
+<title>ShortsRPM — 숏폼 조회수 수익·손익분기점 계산기 (무료)</title>
+<meta name="description" content="편당 조회수, 월 업로드 편수, RPM, 환율, 월 고정비를 넣으면 숏폼 영상의 월 예상 수익과 순이익, 손익분기점 조회수, 목표 수익에 필요한 조회수를 바로 계산해요. 회원가입 없이 무료.">
+<link rel="canonical" href="https://moonjun-hyeok.github.io/shortsrpm/">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M6 22l7-7 5 5 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShortsRPM">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="ShortsRPM — 숏폼 조회수 수익·손익분기점 계산기">
+<meta property="og:description" content="조회수·RPM·환율·월 고정비로 월 순이익과 손익분기점 조회수를 바로 계산해요. 무료, 회원가입 없음.">
+<meta property="og:url" content="https://moonjun-hyeok.github.io/shortsrpm/">
+<meta property="og:image" content="https://moonjun-hyeok.github.io/shortsrpm/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShortsRPM 계산기 소개 이미지: 조회수, 수익, 손익분기점을 나타내는 막대그래프">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShortsRPM — 숏폼 조회수 수익·손익분기점 계산기">
+<meta name="twitter:description" content="조회수·RPM·환율·월 고정비로 월 순이익과 손익분기점 조회수를 바로 계산해요.">
+<meta name="twitter:image" content="https://moonjun-hyeok.github.io/shortsrpm/og.png">
+<meta name="twitter:image:alt" content="ShortsRPM 계산기 소개 이미지: 조회수, 수익, 손익분기점을 나타내는 막대그래프">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://moonjun-hyeok.github.io/shortsrpm/#app",
+      "name": "ShortsRPM",
+      "alternateName": "숏폼 조회수 수익·손익분기점 계산기",
+      "url": "https://moonjun-hyeok.github.io/shortsrpm/",
+      "description": "편당 조회수, 월 업로드 편수, RPM, 환율, 월 고정비로 숏폼 영상의 월 예상 수익, 순이익, 손익분기점 조회수, 목표 수익에 필요한 조회수를 계산하는 무료 웹 계산기",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moonjun-hyeok.github.io/shortsrpm/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "이 계산기는 무엇을 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "편당 평균 조회수와 월 업로드 편수로 월 총 조회수를 구하고, RPM과 환율로 월 예상 총수익을 원화로 바꾼 뒤, 월 고정비를 빼서 순이익을 계산해요. 고정비를 회수하는 손익분기점 조회수와 목표 순이익에 필요한 조회수도 함께 보여 줘요." } },
+        { "@type": "Question", "name": "RPM은 무엇이고 왜 채널마다 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "RPM은 조회수 1,000회당 크리에이터가 실제로 받는 수익이에요. 광고주가 내는 1,000회 노출당 비용인 CPM과는 달라요. RPM은 플랫폼, 채널 주제, 시청자 국가, 시기, 광고 수요에 따라 크게 달라져서 같은 조회수라도 수익이 다를 수 있어요." } },
+        { "@type": "Question", "name": "화면의 RPM·환율·고정비 기본값은 실제 값인가요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 기본값은 계산 예시를 위한 가정값이에요. 본인 채널의 수익 리포트에서 확인한 RPM, 그날의 환율, 실제로 내는 툴 구독료로 바꿔 넣어야 내 상황에 맞는 결과가 나와요." } },
+        { "@type": "Question", "name": "손익분기점(BEP) 조회수는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "1,000회당 원화 수익(RPM × 환율)으로 월 고정비를 나누고 1,000을 곱한 뒤 1회 단위로 올림해요. 이 조회수를 넘으면 반올림 전 총수익이 월 고정비 이상이 돼요. 편당 필요 조회수는 이 값을 월 업로드 편수로 나눠 올림한 값이에요." } },
+        { "@type": "Question", "name": "원화 금액은 어떻게 반올림하나요?", "acceptedAnswer": { "@type": "Answer", "text": "계산 도중에는 반올림하지 않고, 월 총수익(원)만 마지막에 1원 단위로 반올림해요(0.5원은 올림). 월 고정비와 목표 순이익은 입력할 때 1원 단위로 반올림하고, 순이익은 반올림한 총수익에서 고정비를 빼서 화면의 숫자끼리 항상 맞아요. 필요 조회수는 모자라지 않도록 1회 단위로 올림해요." } },
+        { "@type": "Question", "name": "계산 결과가 실제 정산 금액과 같나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 계산기는 세금, 플랫폼 수수료, 환전·송금 수수료, 정산 시점의 환율 차이를 반영하지 않는 추정치예요. 채널 기획과 비용 관리를 위한 참고용으로 쓰고, 실제 금액은 각 플랫폼의 수익 리포트로 확인하세요." } },
+        { "@type": "Question", "name": "조회수 수익 배분이 없거나 제한된 플랫폼은 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "플랫폼마다 조회수 기반 수익 배분 여부와 참여 조건이 다르고 자주 바뀌어요. 조회수 배분이 없다면 협찬이나 제휴 수익을 조회수 1,000회당 금액으로 환산한 값(eRPM)을 RPM 칸에 넣어 계산하면 돼요. 참여 조건은 각 플랫폼의 공식 안내를 확인하세요." } },
+        { "@type": "Question", "name": "입력한 값이 저장되거나 어딘가로 전송되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 계산은 모두 브라우저 안에서만 이뤄지고 서버로 보내는 값은 없어요. 결과 링크를 복사하면 입력값이 그 링크 주소에 담겨요. 화면 테마 선택만 이 브라우저에 저장돼요." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* 첫 화면 깜빡임 방지: 저장된 테마 또는 기기 설정을 먼저 적용 */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('shortsrpm-theme'); } catch (e) {}
+  if (t !== 'dark' && t !== 'light') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --control-border: #64748b;
+  --primary: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --btn-bg: #1d4ed8;
+  --btn-text: #ffffff;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --note-bg: #fffbeb;
+  --note-text: #92400e;
+  --focus: #1d4ed8;
+  --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 4px 12px rgba(15, 23, 42, .04);
+  --radius: 14px;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1f2937;
+  --text: #f1f5f9;
+  --muted: #a8b3c4;
+  --border: #334155;
+  --control-border: #7b8aa0;
+  --primary: #93c5fd;
+  --primary-soft: rgba(96, 165, 250, .14);
+  --btn-bg: #2563eb;
+  --btn-text: #ffffff;
+  --success: #6ee7b7;
+  --success-soft: rgba(16, 185, 129, .14);
+  --danger: #fca5a5;
+  --danger-soft: rgba(239, 68, 68, .16);
+  --note-bg: rgba(251, 191, 36, .12);
+  --note-text: #fcd34d;
+  --focus: #93c5fd;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  background: var(--btn-bg); color: var(--btn-text); padding: 10px 14px; border-radius: 10px;
+  min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-weight: 700;
+}
+.skip:focus { top: 12px; }
+
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px calc(16px + var(--safe-r)) 24px calc(16px + var(--safe-l));
+}
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; color: var(--text); text-decoration: none; min-height: 44px; }
+.brand svg { flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; min-width: 44px; padding: 10px 16px;
+  border-radius: 10px; border: 1px solid var(--control-border);
+  background: var(--surface); color: var(--text);
+  font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.btn:hover { border-color: var(--primary); }
+.btn-primary { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn[aria-pressed="true"] { background: var(--primary-soft); }
+
+.hero h1 { margin: 4px 0 6px; font-size: clamp(1.45rem, 5.2vw, 2.1rem); line-height: 1.3; letter-spacing: -.03em; }
+.hero p { margin: 0; color: var(--muted); font-size: 1rem; }
+.notice {
+  margin: 12px 0 16px; padding: 10px 12px; border-radius: 10px;
+  background: var(--note-bg); color: var(--note-text); font-size: .9rem; font-weight: 600;
+}
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow); min-width: 0;
+}
+.card > h2, .section > h2 { margin: 0 0 14px; font-size: 1.15rem; letter-spacing: -.02em; }
+
+/* 결과 카드 */
+.result-hero { padding: 16px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface-2); }
+.result-hero.pos { border-color: var(--success); background: var(--success-soft); }
+.result-hero.neg { border-color: var(--danger); background: var(--danger-soft); }
+.label { font-size: .88rem; font-weight: 700; color: var(--muted); }
+.big { font-size: clamp(1.8rem, 8vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.result-hero.pos .big { color: var(--success); }
+.result-hero.neg .big { color: var(--danger); }
+.status { margin: 6px 0 0; font-weight: 700; font-size: .95rem; }
+.kpis { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.kpi { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); min-width: 0; }
+.kpi-value { display: block; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kpi-sub { display: block; font-size: .88rem; color: var(--muted); overflow-wrap: anywhere; }
+.conditions { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+.footnote { margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.actions .btn { flex: 1 1 140px; }
+.toast { min-height: 1.6em; margin: 8px 0 0; font-size: .9rem; font-weight: 700; color: var(--success); }
+
+/* 제휴 카드 (자리 표시) */
+.aff { margin-top: 16px; padding: 14px; border: 1px dashed var(--control-border); border-radius: 12px; }
+.aff h3 { margin: 0 0 4px; font-size: 1rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tag { display: inline-block; font-size: .78rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+.aff p { margin: 0 0 10px; font-size: .92rem; color: var(--muted); }
+.aff .disclosure { margin: 8px 0 0; font-size: .84rem; }
+
+/* 입력 */
+.field { margin-bottom: 16px; min-width: 0; }
+.field:last-of-type { margin-bottom: 0; }
+.field > label, .field > .field-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+.unit { font-weight: 400; color: var(--muted); font-size: .88rem; }
+.assume { font-size: .78rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--note-bg); color: var(--note-text); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+input[type="text"], select {
+  width: 100%; min-height: 48px; padding: 10px 12px;
+  border-radius: 10px; border: 1px solid var(--control-border);
+  background: var(--surface); color: var(--text);
+  font: inherit; font-size: 1rem; /* 16px 이상: iOS 확대 방지 */
+  font-variant-numeric: tabular-nums;
+}
+input[type="text"] { text-align: right; }
+input[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-soft); }
+select { appearance: none; -webkit-appearance: none; padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px; background-size: 6px 6px; background-repeat: no-repeat; }
+input[type="range"] { width: 100%; height: 44px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--border); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--btn-bg); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--control-border); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--border); }
+input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--btn-bg); border: 3px solid var(--surface); }
+.help { margin: 2px 0 0; font-size: .85rem; color: var(--muted); }
+.err { margin: 4px 0 0; font-size: .88rem; font-weight: 700; color: var(--danger); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; }
+fieldset { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+legend { font-weight: 700; font-size: .95rem; margin-bottom: 6px; padding: 0; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets .btn { font-size: .9rem; font-weight: 600; flex: 1 1 auto; }
+
+/* 표: 좁은 화면에서는 행을 카드처럼 쌓아 가로 스크롤 0 */
+.section { margin-top: 20px; }
+.table-note { margin: 0 0 10px; font-size: .9rem; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-size: .9rem; color: var(--muted); padding-bottom: 8px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; overflow-wrap: anywhere; }
+th:first-child, td:first-child { text-align: left; }
+thead th { background: var(--surface-2); color: var(--muted); font-size: .85rem; }
+tr.active td { background: var(--primary-soft); font-weight: 700; }
+.formula { color: var(--muted); font-size: .86rem; display: block; }
+@media (max-width: 639.98px) {
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .stack td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 4px 0; text-align: right; }
+  .stack td::before { content: attr(data-label); font-weight: 700; color: var(--muted); text-align: left; flex: 0 0 42%; }
+  .stack td:first-child { text-align: left; font-weight: 800; }
+  .stack td:first-child::before { display: none; }
+  .stack tr.active { background: var(--primary-soft); border-radius: 8px; padding: 8px; }
+  .stack tr.active td { background: transparent; }
+  .check td { display: block; text-align: left; }
+  .check td::before { display: block; }
+}
+
+/* FAQ */
+.faq details { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-bottom: 10px; }
+.faq summary {
+  min-height: 48px; padding: 12px 44px 12px 16px; position: relative;
+  font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.3rem; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 0; padding: 0 16px 14px; color: var(--muted); }
+
+.site-footer { margin-top: 28px; padding: 18px 0 calc(28px + var(--safe-b)); border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+.site-footer p { margin: 4px 0; }
+
+/* 모바일: 결과 카드가 화면 밖이면 아래에 요약 막대 */
+.mini {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: none; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px calc(16px + var(--safe-r)) calc(10px + var(--safe-b)) calc(16px + var(--safe-l));
+  background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 12px rgba(15, 23, 42, .12);
+  color: var(--text); text-decoration: none; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.mini.show { display: flex; }
+.mini .m-net.pos { color: var(--success); }
+.mini .m-net.neg { color: var(--danger); }
+
+@media (min-width: 640px) {
+  .wrap { padding-left: calc(24px + var(--safe-l)); padding-right: calc(24px + var(--safe-r)); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { padding: 22px; }
+}
+@media (min-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .result-card { position: sticky; top: 16px; }
+  .mini { display: none !important; }
+}
+@media (min-width: 640px) and (max-width: 959.98px) { .mini { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* 인쇄: 결과 카드만 */
+@media print {
+  :root, [data-theme="dark"] {
+    --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #333; --border: #999;
+    --success: #000; --danger: #000; --success-soft: #fff; --danger-soft: #fff; color-scheme: light;
+  }
+  body { background: #fff; }
+  .skip, .site-header, .hero, .notice, .input-card, .section, .site-footer, .mini, .actions, .toast, .aff, noscript { display: none !important; }
+  .layout { display: block; }
+  .result-card { position: static; box-shadow: none; border: 1px solid #999; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#inputs">입력으로 바로 가기</a>
+
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="ShortsRPM 처음 화면">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><path d="M6 22l7-7 5 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ShortsRPM</span>
+    </a>
+    <button type="button" class="btn" id="themeBtn" aria-pressed="false">다크 모드</button>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <h1>숏폼 조회수 수익·손익분기점 계산기</h1>
+      <p>편당 조회수와 업로드 편수, RPM, 환율, 월 고정비를 넣으면 월 순이익과 손익분기점 조회수를 바로 계산해요.</p>
+    </div>
+    <p class="notice">RPM·환율·고정비 기본값은 모두 계산 예시를 위한 가정값이에요. 내 채널 수치로 바꿔 넣으세요.</p>
+    <noscript><p class="notice">이 계산기는 자바스크립트가 켜져 있어야 숫자를 바꿔 계산할 수 있어요. 아래 숫자는 기본값으로 계산한 예시예요.</p></noscript>
+
+    <div class="layout">
+      <!-- 결과 카드 (먼저) -->
+      <section class="card result-card" id="result" aria-labelledby="result-h">
+        <h2 id="result-h">계산 결과</h2>
+
+        <div class="result-hero pos" id="heroBox">
+          <span class="label">월 예상 순이익 (고정비 차감)</span>
+          <div class="big" id="outNet">+18,900원</div>
+          <p class="status" id="outStatus">흑자예요. 손익분기점보다 월 266,197회 더 많아요.</p>
+        </div>
+
+        <ul class="kpis">
+          <li class="kpi">
+            <span class="label">월 예상 총수익</span>
+            <span class="kpi-value" id="outGross">63,900원</span>
+            <span class="kpi-sub" id="outGrossSub">약 $45.00 · 순이익률 29.6%</span>
+          </li>
+          <li class="kpi">
+            <span class="label">손익분기점 월 조회수</span>
+            <span class="kpi-value" id="outBep">633,803회</span>
+            <span class="kpi-sub" id="outBepSub">편당 21,127회 (월 30편 기준)</span>
+          </li>
+          <li class="kpi">
+            <span class="label">목표 순이익 달성에 필요한 월 조회수</span>
+            <span class="kpi-value" id="outTarget">14,718,310회</span>
+            <span class="kpi-sub" id="outTargetSub">편당 490,611회 · 목표 1,000,000원</span>
+          </li>
+          <li class="kpi">
+            <span class="label">1,000회당 원화 수익</span>
+            <span class="kpi-value" id="outRpmKrw">71원</span>
+            <span class="kpi-sub" id="outViewsSub">월 총 조회수 900,000회</span>
+          </li>
+        </ul>
+
+        <p class="conditions" id="outConditions">조건: 유튜브 쇼츠 · 한국, 편당 30,000회 × 월 30편, RPM $0.05, 환율 1,420원, 월 고정비 45,000원 (가정값 포함)</p>
+        <p class="footnote" id="roundNote">* 반올림 규칙: 월 총수익(원)만 마지막에 1원 단위로 반올림해요(0.5원은 올림). 고정비·목표 순이익은 1원 단위로 반올림하고, 순이익 = 반올림한 총수익 − 고정비예요. 필요 조회수는 1회 단위로 올림해요. 세금·수수료는 빠져 있어요.</p>
+        <p class="footnote print-only">ShortsRPM 추정치 · 가정값이 들어간 계산이며 실제 정산액과 다를 수 있어요.</p>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="shareBtn">결과 링크 복사</button>
+          <button type="button" class="btn" id="resetBtn">초기화</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+        <!-- 제휴 카드 (자리 표시): 승인 뒤 AFFILIATE 설정(스크립트 맨 위)만 바꾸면 돼요 -->
+        <aside class="aff" id="affiliate" aria-labelledby="aff-h">
+          <h3 id="aff-h"><span class="tag">광고</span> <span id="affName">제작비를 줄여 줄 도구 (제휴 자리)</span></h3>
+          <p id="affDesc">고정비를 줄이면 손익분기점 조회수도 함께 내려가요. 이 자리에 추천 도구가 들어갈 예정이에요.</p>
+          <a class="btn btn-primary" id="affLink" href="#affiliate" rel="sponsored nofollow noopener" target="_self">준비 중</a>
+          <p class="disclosure">이 링크는 제휴 링크라, 링크를 통해 가입하거나 구매하면 운영자가 수수료를 받을 수 있어요.</p>
+        </aside>
+      </section>
+
+      <!-- 입력 카드 -->
+      <section class="card input-card" id="inputs" aria-labelledby="input-h">
+        <h2 id="input-h">조건 입력</h2>
+        <form id="form" novalidate autocomplete="off">
+          <div class="two">
+            <div class="field">
+              <label for="platform">플랫폼</label>
+              <select id="platform" name="p" aria-describedby="platform-help">
+                <option value="youtube">유튜브 쇼츠</option>
+                <option value="tiktok">틱톡 (크리에이터 보상)</option>
+                <option value="reels">인스타그램 릴스 (협찬·제휴 환산)</option>
+              </select>
+              <p class="help" id="platform-help">바꾸면 아래 RPM이 가정값으로 다시 채워져요.</p>
+            </div>
+            <div class="field">
+              <label for="region">주요 시청자 국가</label>
+              <select id="region" name="r">
+                <option value="kr">한국</option>
+                <option value="us">미국·영미권</option>
+                <option value="global">글로벌 혼합</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" data-key="views">
+            <label for="views">편당 평균 조회수 <span class="unit">회</span></label>
+            <div class="row">
+              <input type="text" id="views" name="v" inputmode="numeric" enterkeyhint="next" aria-describedby="views-help views-err">
+              <input type="range" id="views-range" min="0" max="2000000" step="1000" aria-label="편당 평균 조회수 조절" aria-describedby="views-help">
+            </div>
+            <p class="help" id="views-help">0 ~ 10억 회. 슬라이더는 200만 회까지예요.</p>
+            <p class="err" id="views-err" hidden></p>
+          </div>
+
+          <div class="field" data-key="videos">
+            <label for="videos">월 업로드 편수 <span class="unit">편</span></label>
+            <div class="row">
+              <input type="text" id="videos" name="n" inputmode="decimal" enterkeyhint="next" aria-describedby="videos-help videos-err">
+              <input type="range" id="videos-range" min="1" max="90" step="1" aria-label="월 업로드 편수 조절" aria-describedby="videos-help">
+            </div>
+            <p class="help" id="videos-help">0보다 크고 1,000 이하. 소수도 돼요(예: 4.5).</p>
+            <p class="err" id="videos-err" hidden></p>
+          </div>
+
+          <div class="field" data-key="rpm">
+            <label for="rpm">RPM <span class="unit">달러 / 1,000회</span> <span class="assume">가정값·수정 가능</span></label>
+            <div class="row">
+              <input type="text" id="rpm" name="rpm" inputmode="decimal" enterkeyhint="next" aria-describedby="rpm-help rpm-err">
+              <input type="range" id="rpm-range" min="0" max="2" step="0.01" aria-label="RPM 조절" aria-describedby="rpm-help">
+            </div>
+            <p class="help" id="rpm-help">0 ~ 100달러, 소수 셋째 자리까지. <span id="rpmSource">유튜브 쇼츠 · 한국 가정값 $0.05</span></p>
+            <p class="err" id="rpm-err" hidden></p>
+          </div>
+
+          <div class="field" data-key="fx">
+            <label for="fx">환율 <span class="unit">원 / 1달러</span> <span class="assume">가정값·수정 가능</span></label>
+            <div class="row">
+              <input type="text" id="fx" name="fx" inputmode="decimal" enterkeyhint="next" aria-describedby="fx-help fx-err">
+              <input type="range" id="fx-range" min="800" max="2000" step="10" aria-label="환율 조절" aria-describedby="fx-help">
+            </div>
+            <p class="help" id="fx-help">0보다 크고 10,000 이하. 그날의 환율로 바꿔 넣으세요.</p>
+            <p class="err" id="fx-err" hidden></p>
+          </div>
+
+          <div class="field" data-key="cost">
+            <label for="cost">월 고정비 (AI 툴·편집 구독료 등) <span class="unit">원</span> <span class="assume">가정값·수정 가능</span></label>
+            <div class="row">
+              <input type="text" id="cost" name="c" inputmode="numeric" enterkeyhint="next" aria-describedby="cost-help cost-err">
+              <input type="range" id="cost-range" min="0" max="1000000" step="5000" aria-label="월 고정비 조절" aria-describedby="cost-help">
+            </div>
+            <p class="help" id="cost-help">0 ~ 100억 원. 1원 단위로 반올림해요.</p>
+            <p class="err" id="cost-err" hidden></p>
+          </div>
+
+          <div class="field" data-key="target">
+            <label for="target">목표 월 순이익 <span class="unit">원</span></label>
+            <div class="row">
+              <input type="text" id="target" name="t" inputmode="numeric" enterkeyhint="done" aria-describedby="target-help target-err">
+              <input type="range" id="target-range" min="0" max="20000000" step="100000" aria-label="목표 월 순이익 조절" aria-describedby="target-help">
+            </div>
+            <p class="help" id="target-help">0 ~ 1,000억 원.</p>
+            <p class="err" id="target-err" hidden></p>
+          </div>
+
+          <fieldset class="field">
+            <legend>예시 시나리오 (가정값)</legend>
+            <div class="presets">
+              <button type="button" class="btn" data-preset="starter">입문: 하루 1편·한국</button>
+              <button type="button" class="btn" data-preset="us">미국 타깃 1인 채널</button>
+              <button type="button" class="btn" data-preset="tiktok">틱톡 미국 타깃</button>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+
+    <section class="section card" aria-labelledby="check-h">
+      <h2 id="check-h">계산식 검산 (지금 입력값)</h2>
+      <p class="table-note">결과 카드의 숫자가 어떻게 나왔는지 단계별로 보여 줘요.</p>
+      <table class="stack check">
+        <thead><tr><th scope="col">항목</th><th scope="col">계산식</th><th scope="col">값</th></tr></thead>
+        <tbody id="checkBody"></tbody>
+      </table>
+    </section>
+
+    <section class="section card" aria-labelledby="compare-h">
+      <h2 id="compare-h">플랫폼·국가별 가정 RPM 비교</h2>
+      <p class="table-note">표의 RPM은 계산 예시를 위한 가정값이에요. 실제 RPM은 채널마다 크게 다르니 내 수치로 바꿔 넣으세요. 원화 금액과 고정비 회수 조회수는 지금 입력한 환율·고정비로 계산해요.</p>
+      <table class="stack">
+        <thead><tr><th scope="col">플랫폼 · 국가</th><th scope="col">가정 RPM</th><th scope="col">100만 회 수익</th><th scope="col">고정비 회수 조회수</th></tr></thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </section>
+
+    <section class="section card" aria-labelledby="scale-h">
+      <h2 id="scale-h">월 조회수 구간별 순이익</h2>
+      <p class="table-note">지금 입력한 RPM·환율·고정비·업로드 편수 기준이에요.</p>
+      <table class="stack">
+        <thead><tr><th scope="col">월 총 조회수</th><th scope="col">편당 조회수</th><th scope="col">월 총수익</th><th scope="col">월 순이익</th></tr></thead>
+        <tbody id="scaleBody"></tbody>
+      </table>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">자주 묻는 질문</h2>
+      <details><summary>이 계산기는 무엇을 계산하나요?</summary><p>편당 평균 조회수와 월 업로드 편수로 월 총 조회수를 구하고, RPM과 환율로 월 예상 총수익을 원화로 바꾼 뒤, 월 고정비를 빼서 순이익을 계산해요. 고정비를 회수하는 손익분기점 조회수와 목표 순이익에 필요한 조회수도 함께 보여 줘요.</p></details>
+      <details><summary>RPM은 무엇이고 왜 채널마다 다른가요?</summary><p>RPM은 조회수 1,000회당 크리에이터가 실제로 받는 수익이에요. 광고주가 내는 1,000회 노출당 비용인 CPM과는 달라요. RPM은 플랫폼, 채널 주제, 시청자 국가, 시기, 광고 수요에 따라 크게 달라져서 같은 조회수라도 수익이 다를 수 있어요.</p></details>
+      <details><summary>화면의 RPM·환율·고정비 기본값은 실제 값인가요?</summary><p>아니요. 모든 기본값은 계산 예시를 위한 가정값이에요. 본인 채널의 수익 리포트에서 확인한 RPM, 그날의 환율, 실제로 내는 툴 구독료로 바꿔 넣어야 내 상황에 맞는 결과가 나와요.</p></details>
+      <details><summary>손익분기점(BEP) 조회수는 어떻게 계산하나요?</summary><p>1,000회당 원화 수익(RPM × 환율)으로 월 고정비를 나누고 1,000을 곱한 뒤 1회 단위로 올림해요. 이 조회수를 넘으면 반올림 전 총수익이 월 고정비 이상이 돼요. 편당 필요 조회수는 이 값을 월 업로드 편수로 나눠 올림한 값이에요.</p></details>
+      <details><summary>원화 금액은 어떻게 반올림하나요?</summary><p>계산 도중에는 반올림하지 않고, 월 총수익(원)만 마지막에 1원 단위로 반올림해요(0.5원은 올림). 월 고정비와 목표 순이익은 입력할 때 1원 단위로 반올림하고, 순이익은 반올림한 총수익에서 고정비를 빼서 화면의 숫자끼리 항상 맞아요. 필요 조회수는 모자라지 않도록 1회 단위로 올림해요.</p></details>
+      <details><summary>계산 결과가 실제 정산 금액과 같나요?</summary><p>아니요. 이 계산기는 세금, 플랫폼 수수료, 환전·송금 수수료, 정산 시점의 환율 차이를 반영하지 않는 추정치예요. 채널 기획과 비용 관리를 위한 참고용으로 쓰고, 실제 금액은 각 플랫폼의 수익 리포트로 확인하세요.</p></details>
+      <details><summary>조회수 수익 배분이 없거나 제한된 플랫폼은 어떻게 계산하나요?</summary><p>플랫폼마다 조회수 기반 수익 배분 여부와 참여 조건이 다르고 자주 바뀌어요. 조회수 배분이 없다면 협찬이나 제휴 수익을 조회수 1,000회당 금액으로 환산한 값(eRPM)을 RPM 칸에 넣어 계산하면 돼요. 참여 조건은 각 플랫폼의 공식 안내를 확인하세요.</p></details>
+      <details><summary>입력한 값이 저장되거나 어딘가로 전송되나요?</summary><p>아니요. 계산은 모두 브라우저 안에서만 이뤄지고 서버로 보내는 값은 없어요. 결과 링크를 복사하면 입력값이 그 링크 주소에 담겨요. 화면 테마 선택만 이 브라우저에 저장돼요.</p></details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>ShortsRPM은 회원가입 없이 브라우저 안에서만 계산하는 무료 도구예요. 결과는 가정값이 들어간 추정치이며 실제 정산액과 다를 수 있어요.</p>
+    <p>유튜브, 틱톡, 인스타그램은 각 회사의 상표이며, ShortsRPM은 이 플랫폼들과 관계가 없는 독립 도구예요.</p>
+  </footer>
+</div>
+
+<a class="mini" id="mini" href="#result" aria-hidden="true" tabindex="-1">
+  <span>월 순이익 <span class="m-net pos" id="miniNet">+18,900원</span></span>
+  <span id="miniBep">BEP 633,803회</span>
+</a>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+/* ==========================================================================
+ * CALC:START — 순수 계산 영역 (DOM 사용 없음)
+ * tests.mjs 가 이 구간(CALC:START ~ CALC:END)을 그대로 잘라 node 로 테스트해요.
+ *
+ * [원화 반올림 규칙]
+ *  1) 계산 도중에는 반올림하지 않는다.
+ *  2) 월 총수익(원) = 월 총 조회수 × RPM(달러) × 환율 ÷ 1,000 → 마지막에 1원 단위 반올림(0.5원은 올림).
+ *  3) 월 고정비·목표 순이익은 입력 단계에서 1원 단위 반올림(0.5원은 0에서 먼 쪽).
+ *  4) 월 순이익 = 반올림한 월 총수익 − 월 고정비 (화면의 숫자끼리 항상 맞도록).
+ *  5) 필요 조회수(손익분기점·목표)는 모자라지 않게 1회 단위 올림. 편당 값도 올림.
+ *  6) 부동소수 오차(예: 0.07 × 1420 = 99.39999…)는 유효숫자 15자리로 정리한 뒤 반올림·올림한다.
+ *  7) 순이익률은 소수 첫째 자리까지 반올림(표시용).
+ * ========================================================================== */
+var SHORTSRPM = (function () {
+  'use strict';
+
+  /* 가정값: 출처 확인 전 예시 수치. 화면에도 '가정값·수정 가능'으로 표시한다. */
+  var DEFAULTS = { p: 'youtube', r: 'kr', views: 30000, videos: 30, rpm: 0.05, fx: 1420, cost: 45000, target: 1000000 };
+
+  var RPM_PRESETS = {
+    youtube: { label: '유튜브 쇼츠', regions: { kr: 0.05, us: 0.14, global: 0.08 } },
+    tiktok:  { label: '틱톡',        regions: { kr: 0.25, us: 0.65, global: 0.38 } },
+    reels:   { label: '인스타그램 릴스', regions: { kr: 0.12, us: 0.30, global: 0.18 } }
+  };
+  var REGION_LABELS = { kr: '한국', us: '미국·영미권', global: '글로벌 혼합' };
+
+  /* 예시 시나리오(가정값) */
+  var SCENARIOS = {
+    starter: { p: 'youtube', r: 'kr', views: 30000, videos: 30, cost: 45000, target: 1000000 },
+    us:      { p: 'youtube', r: 'us', views: 80000, videos: 30, cost: 95000, target: 3000000 },
+    tiktok:  { p: 'tiktok',  r: 'us', views: 50000, videos: 25, cost: 95000, target: 2000000 }
+  };
+
+  var SCALE_TIERS = [100000, 500000, 1000000, 3000000, 10000000];
+
+  var LIMITS = {
+    views:  { min: 0, max: 1e9,  name: '편당 평균 조회수', subj: '편당 평균 조회수는' },
+    videos: { min: 0, max: 1000, name: '월 업로드 편수', subj: '월 업로드 편수는', exclusiveMin: true },
+    rpm:    { min: 0, max: 100,  name: 'RPM', subj: 'RPM은' },
+    fx:     { min: 0, max: 10000, name: '환율', subj: '환율은', exclusiveMin: true },
+    cost:   { min: 0, max: 1e10, name: '월 고정비', subj: '월 고정비는' },
+    target: { min: 0, max: 1e11, name: '목표 월 순이익', subj: '목표 월 순이익은' }
+  };
+  var KEYS = ['views', 'videos', 'rpm', 'fx', 'cost', 'target'];
+  var MAX_VIEWS = 9007199254740991; /* Number.MAX_SAFE_INTEGER: 이보다 큰 필요 조회수는 '계산 범위 초과' */
+
+  function clean(x) { return x === 0 ? 0 : +x.toPrecision(15); }
+  /* 0.5는 0에서 먼 쪽으로 (양수는 올림) */
+  function roundWon(x) { var c = clean(x); return c < 0 ? -Math.round(-c) : Math.round(c); }
+  function ceilInt(x) { return Math.ceil(clean(x)); }
+  function round1(x) { var c = clean(x * 10); return (c < 0 ? -Math.round(-c) : Math.round(c)) / 10; }
+
+  /* "1,234.5" · "１２３" · 1234 → 숫자. 빈 값·이상한 값은 NaN */
+  function parseNum(v) {
+    if (typeof v === 'number') return v;
+    if (v === null || v === undefined) return NaN;
+    var s = String(v).replace(/[０-９]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0xFEE0); })
+      .replace(/[，,\s]/g, '').replace(/[−–]/g, '-');
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+    return Number(s);
+  }
+
+  /* 정수부 천 단위 콤마 */
+  function group(intStr) { return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* 입력 중 문자열 정리: 숫자·점만 남기고 콤마를 다시 찍는다. 음수 기호는 받지 않는다. */
+  function formatTyping(str, maxDecimals) {
+    var s = String(str).replace(/[０-９]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0xFEE0); })
+      .replace(/[^0-9.]/g, '');
+    if (!maxDecimals) s = s.replace(/\./g, '');
+    var dot = s.indexOf('.');
+    var intPart = dot === -1 ? s : s.slice(0, dot);
+    var dec = dot === -1 ? null : s.slice(dot + 1).replace(/\./g, '').slice(0, maxDecimals);
+    intPart = intPart.replace(/^0+(?=\d)/, '');
+    if (intPart === '' && dec !== null) intPart = '0';
+    return group(intPart) + (dec === null ? '' : '.' + dec);
+  }
+
+  /* 숫자 → 화면 표시 문자열 (콤마, 소수 자릿수 최대 maxD, 끝의 0 제거) */
+  function fmtNum(n, maxD) {
+    if (!isFinite(n)) return '-';
+    var neg = n < 0; var a = Math.abs(n);
+    var s = maxD ? clean(a).toFixed(maxD).replace(/\.?0+$/, '') : String(Math.round(clean(a)));
+    if (/e/.test(s)) return (neg ? '-' : '') + s;
+    var parts = s.split('.');
+    if (neg && /^[0.]+$/.test(s)) neg = false;
+    return (neg ? '-' : '') + group(parts[0]) + (parts[1] ? '.' + parts[1] : '');
+  }
+  function fmtWon(n) { return fmtNum(n) + '원'; }
+  function fmtSignedWon(n) { return (n > 0 ? '+' : '') + fmtWon(n); }
+  function fmtViews(n) { return fmtNum(n) + '회'; }
+  /* 달러: 센트 단위 반올림, 소수 둘째 자리 고정 */
+  function fmtUsd(n) {
+    if (!isFinite(n)) return '-';
+    var c = Math.round(clean(Math.abs(n) * 100));
+    var cents = String(c % 100); if (cents.length < 2) cents = '0' + cents;
+    return (n < 0 && c > 0 ? '-' : '') + '$' + group(String(Math.floor(c / 100))) + '.' + cents;
+  }
+
+  function validate(raw) {
+    var errors = {}; var v = {};
+    KEYS.forEach(function (k) {
+      var n = parseNum(raw[k]); var L = LIMITS[k];
+      if (raw[k] === '' || raw[k] === undefined || raw[k] === null) errors[k] = L.name + ' 값을 입력해 주세요.';
+      else if (!isFinite(n)) errors[k] = L.name + '에는 숫자만 넣어 주세요.';
+      else if (n < L.min || (L.exclusiveMin && n <= L.min)) errors[k] = L.subj + ' ' + (L.exclusiveMin ? '0보다 커야' : '0 이상이어야') + ' 해요.';
+      else if (n > L.max) errors[k] = L.subj + ' ' + fmtNum(L.max) + ' 이하로 넣어 주세요.';
+      v[k] = n;
+    });
+    return { errors: errors, values: v };
+  }
+
+  /* 핵심 계산 — 모든 결과는 여기서만 만든다 */
+  function calc(raw) {
+    var chk = validate(raw);
+    if (Object.keys(chk.errors).length) return { ok: false, errors: chk.errors };
+    var v = chk.values;
+    var cost = roundWon(v.cost);
+    var target = roundWon(v.target);
+    var totalViews = clean(v.views * v.videos);
+    var rpmKrw = clean(v.rpm * v.fx);                       /* 1,000회당 원화 수익(반올림 전) */
+    var grossUsd = clean(totalViews * v.rpm / 1000);
+    var grossKrwExact = clean(totalViews * v.rpm * v.fx / 1000);
+    var grossKrw = roundWon(grossKrwExact);
+    var netKrw = grossKrw - cost;
+    var marginPct = grossKrw > 0 ? round1(netKrw / grossKrw * 100) : null;
+
+    var bepExact = null, bepViews = null, bepPerVideo = null;
+    var targetExact = null, targetViews = null, targetPerVideo = null;
+    var limitNote = null;
+    if (rpmKrw > 0) {
+      bepExact = clean(cost * 1000 / rpmKrw);
+      targetExact = clean((cost + target) * 1000 / rpmKrw);
+      bepViews = ceilInt(bepExact);
+      targetViews = ceilInt(targetExact);
+      if (bepViews > MAX_VIEWS || targetViews > MAX_VIEWS) { limitNote = 'overflow'; }
+      if (bepViews > MAX_VIEWS) { bepViews = null; } else { bepPerVideo = ceilInt(bepViews / v.videos); }
+      if (targetViews > MAX_VIEWS) { targetViews = null; } else { targetPerVideo = ceilInt(targetViews / v.videos); }
+    } else {
+      limitNote = 'zero-rpm';
+      if (cost === 0) { bepViews = 0; bepPerVideo = 0; bepExact = 0; }
+      if (cost + target === 0) { targetViews = 0; targetPerVideo = 0; targetExact = 0; }
+    }
+    var status = netKrw > 0 ? 'profit' : (netKrw === 0 ? 'even' : 'loss');
+    return {
+      ok: true,
+      input: { views: v.views, videos: v.videos, rpm: v.rpm, fx: v.fx, cost: cost, target: target },
+      totalViews: totalViews, rpmKrw: rpmKrw, grossUsd: grossUsd, grossKrwExact: grossKrwExact,
+      grossKrw: grossKrw, netKrw: netKrw, marginPct: marginPct,
+      bepExact: bepExact, bepViews: bepViews, bepPerVideo: bepPerVideo,
+      targetExact: targetExact, targetViews: targetViews, targetPerVideo: targetPerVideo,
+      viewsOverBep: bepViews === null ? null : totalViews - bepViews,
+      targetReached: targetViews === null ? false : totalViews >= targetViews,
+      status: status, limitNote: limitNote
+    };
+  }
+
+  /* 공유 링크용 쿼리 문자열 ↔ 상태 */
+  var QMAP = { views: 'v', videos: 'n', rpm: 'rpm', fx: 'fx', cost: 'c', target: 't' };
+  function toQuery(state) {
+    var parts = ['p=' + encodeURIComponent(state.p), 'r=' + encodeURIComponent(state.r)];
+    KEYS.forEach(function (k) {
+      var n = parseNum(state[k]);
+      parts.push(QMAP[k] + '=' + (isFinite(n) ? String(clean(n)) : ''));
+    });
+    return '?' + parts.join('&');
+  }
+  function fromQuery(search) {
+    var out = {}; var has = false;
+    var s = String(search || '').replace(/^\?/, '');
+    var map = {};
+    s.split('&').forEach(function (pair) {
+      if (!pair) return;
+      var i = pair.indexOf('=');
+      var key = decodeURIComponent((i === -1 ? pair : pair.slice(0, i)).replace(/\+/g, ' '));
+      var val = i === -1 ? '' : pair.slice(i + 1).replace(/\+/g, ' ');
+      try { val = decodeURIComponent(val); } catch (e) { val = ''; }
+      map[key] = val;
+    });
+    out.p = RPM_PRESETS.hasOwnProperty(map.p) ? map.p : DEFAULTS.p;
+    out.r = REGION_LABELS.hasOwnProperty(map.r) ? map.r : DEFAULTS.r;
+    if (map.p !== undefined || map.r !== undefined) has = true;
+    KEYS.forEach(function (k) {
+      var q = map[QMAP[k]];
+      if (q !== undefined) { has = true; var n = parseNum(q); out[k] = isFinite(n) ? n : q; }
+      else out[k] = (k === 'rpm') ? RPM_PRESETS[out.p].regions[out.r] : DEFAULTS[k];
+    });
+    out.fromUrl = has;
+    return out;
+  }
+
+  return {
+    DEFAULTS: DEFAULTS, RPM_PRESETS: RPM_PRESETS, REGION_LABELS: REGION_LABELS, SCENARIOS: SCENARIOS,
+    SCALE_TIERS: SCALE_TIERS, LIMITS: LIMITS, KEYS: KEYS,
+    calc: calc, parseNum: parseNum, formatTyping: formatTyping, fmtNum: fmtNum, fmtWon: fmtWon,
+    fmtSignedWon: fmtSignedWon, fmtViews: fmtViews, fmtUsd: fmtUsd, roundWon: roundWon, ceilInt: ceilInt,
+    toQuery: toQuery, fromQuery: fromQuery
+  };
+})();
+/* CALC:END */
+
+/* ==========================================================================
+ * 화면 연결 (DOM)
+ * ========================================================================== */
+(function () {
+  'use strict';
+  var S = SHORTSRPM;
+
+  /* 제휴 설정: 승인 받은 뒤 url·name·desc만 채우면 카드가 실제 링크로 바뀌어요. 비어 있으면 '준비 중' 자리 표시. */
+  var AFFILIATE = { url: '', name: '', desc: '', cta: '' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var DEC = { views: 0, videos: 2, rpm: 3, fx: 2, cost: 0, target: 0 };
+  var inputs = {}, ranges = {};
+  S.KEYS.forEach(function (k) { inputs[k] = $(k); ranges[k] = $(k + '-range'); });
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function setField(k, n) {
+    /* 음수·이상한 값(공유 링크로 들어온 값)은 지우지 않고 그대로 보여 줘서 오류 안내가 뜨게 한다 */
+    inputs[k].value = (typeof n === 'number' && isFinite(n) && n >= 0) ? S.formatTyping(S.fmtNum(n, DEC[k]), DEC[k]) : String(n);
+    syncRange(k);
+  }
+  function syncRange(k) {
+    var n = S.parseNum(inputs[k].value);
+    if (!isFinite(n)) return;
+    var r = ranges[k];
+    r.value = String(Math.min(Math.max(n, Number(r.min)), Number(r.max)));
+    r.setAttribute('aria-valuetext', S.fmtNum(n, DEC[k]) + ' ' + (k === 'views' ? '회' : k === 'videos' ? '편' : k === 'rpm' ? '달러' : '원'));
+  }
+  function state() {
+    var st = { p: $('platform').value, r: $('region').value };
+    S.KEYS.forEach(function (k) { st[k] = inputs[k].value; });
+    return st;
+  }
+  function presetRpm() { return S.RPM_PRESETS[$('platform').value].regions[$('region').value]; }
+  function applyPresetRpm() { setField('rpm', presetRpm()); }
+
+  function updateRpmSource() {
+    var pr = presetRpm(); var cur = S.parseNum(inputs.rpm.value);
+    var txt = S.RPM_PRESETS[$('platform').value].label + ' · ' + S.REGION_LABELS[$('region').value] + ' 가정값 $' + S.fmtNum(pr, 3);
+    if (isFinite(cur) && Math.abs(cur - pr) > 1e-12) txt += ' (지금은 직접 고친 값)';
+    $('rpmSource').textContent = txt;
+  }
+
+  var liveTimer = null, urlTimer = null, firstRender = true;
+
+  function render() {
+    var st = state();
+    var res = S.calc(st);
+    S.KEYS.forEach(function (k) {
+      var msg = res.ok ? '' : (res.errors[k] || '');
+      var e = $(k + '-err');
+      e.textContent = msg; e.hidden = !msg;
+      inputs[k].setAttribute('aria-invalid', msg ? 'true' : 'false');
+    });
+    updateRpmSource();
+    if (!res.ok) {
+      $('outStatus').textContent = '입력값을 확인해 주세요. 표시된 칸을 고치면 바로 다시 계산해요.';
+      $('heroBox').className = 'result-hero';
+      return;
+    }
+    var nv = res.input.videos;
+    var hero = $('heroBox');
+    hero.className = 'result-hero ' + (res.netKrw >= 0 ? 'pos' : 'neg');
+    $('outNet').textContent = S.fmtSignedWon(res.netKrw);
+
+    var status;
+    if (res.limitNote === 'zero-rpm') status = res.netKrw >= 0 ? '고정비가 0원이라 손해는 없어요. RPM이 0이라 수익도 없어요.' : 'RPM이 0이라 조회수가 늘어도 고정비를 회수할 수 없어요.';
+    else if (res.bepViews === null) status = '필요 조회수가 계산 범위를 넘어요. RPM이나 환율을 확인해 주세요.';
+    else if (res.netKrw > 0) status = '흑자예요. 손익분기점보다 월 ' + S.fmtViews(res.viewsOverBep) + ' 더 많아요.';
+    else if (res.netKrw === 0) status = '딱 본전이에요. 고정비만큼 벌고 있어요.';
+    else status = '적자예요. 고정비를 회수하려면 월 ' + S.fmtViews(-res.viewsOverBep) + ' 더 필요해요.';
+    $('outStatus').textContent = status;
+
+    $('outGross').textContent = S.fmtWon(res.grossKrw);
+    $('outGrossSub').textContent = '약 ' + S.fmtUsd(res.grossUsd) + ' · 순이익률 ' + (res.marginPct === null ? '-' : S.fmtNum(res.marginPct, 1) + '%');
+    $('outBep').textContent = res.bepViews === null ? '계산 불가' : S.fmtViews(res.bepViews);
+    $('outBepSub').textContent = res.bepViews === null ? (res.limitNote === 'zero-rpm' ? 'RPM이 0이면 손익분기점이 없어요' : '계산 범위를 넘어요')
+      : '편당 ' + S.fmtViews(res.bepPerVideo) + ' (월 ' + S.fmtNum(nv, 2) + '편 기준)';
+    $('outTarget').textContent = res.targetViews === null ? '계산 불가' : S.fmtViews(res.targetViews);
+    $('outTargetSub').textContent = (res.targetViews === null ? '' : '편당 ' + S.fmtViews(res.targetPerVideo) + ' · ') + '목표 ' + S.fmtWon(res.input.target) + (res.targetReached ? ' · 이미 달성' : '');
+    $('outRpmKrw').textContent = S.fmtNum(res.rpmKrw, 2) + '원';
+    $('outViewsSub').textContent = '월 총 조회수 ' + S.fmtViews(res.totalViews);
+    $('outConditions').textContent = '조건: ' + S.RPM_PRESETS[st.p].label + ' · ' + S.REGION_LABELS[st.r] + ', 편당 ' + S.fmtViews(res.input.views) +
+      ' × 월 ' + S.fmtNum(nv, 2) + '편, RPM $' + S.fmtNum(res.input.rpm, 3) + ', 환율 ' + S.fmtNum(res.input.fx, 2) + '원, 월 고정비 ' + S.fmtWon(res.input.cost) + ' (가정값 포함)';
+
+    $('miniNet').textContent = S.fmtSignedWon(res.netKrw);
+    $('miniNet').className = 'm-net ' + (res.netKrw >= 0 ? 'pos' : 'neg');
+    $('miniBep').textContent = 'BEP ' + (res.bepViews === null ? '-' : S.fmtViews(res.bepViews));
+
+    renderCheck(res);
+    renderCompare(res, st);
+    renderScale(res);
+
+    if (!firstRender) {
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(function () {
+        $('live').textContent = '월 예상 순이익 ' + (res.netKrw < 0 ? '마이너스 ' : '') + S.fmtWon(Math.abs(res.netKrw)) +
+          ', 손익분기점 월 ' + (res.bepViews === null ? '계산 불가' : S.fmtViews(res.bepViews)) + '.';
+      }, 900);
+      clearTimeout(urlTimer);
+      urlTimer = setTimeout(function () {
+        try { history.replaceState(null, '', location.pathname + S.toQuery(st)); } catch (e) {}
+      }, 300);
+    }
+    firstRender = false;
+  }
+
+  function row(cells, labels, cls) {
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map(function (c, i) {
+      return '<td data-label="' + esc(labels[i]) + '">' + c + '</td>';
+    }).join('') + '</tr>';
+  }
+
+  function renderCheck(r) {
+    var i = r.input, L = ['항목', '계산식', '값'], f = S.fmtNum;
+    var rows = [
+      ['월 총 조회수', f(i.views, 2) + ' × ' + f(i.videos, 2), S.fmtViews(r.totalViews)],
+      ['1,000회당 원화 수익', f(i.rpm, 3) + ' × ' + f(i.fx, 2), f(r.rpmKrw, 4) + '원'],
+      ['월 총수익(달러)', f(r.totalViews, 2) + ' ÷ 1,000 × ' + f(i.rpm, 3), S.fmtUsd(r.grossUsd)],
+      ['월 총수익(원)', f(r.totalViews, 2) + ' ÷ 1,000 × ' + f(i.rpm, 3) + ' × ' + f(i.fx, 2) + ' = ' + f(r.grossKrwExact, 4) + ' → 1원 반올림', S.fmtWon(r.grossKrw)],
+      ['월 순이익', f(r.grossKrw) + ' − ' + f(i.cost), S.fmtSignedWon(r.netKrw)],
+      ['순이익률', f(r.netKrw) + ' ÷ ' + f(r.grossKrw) + ' × 100', r.marginPct === null ? '-' : f(r.marginPct, 1) + '%'],
+      ['손익분기점 월 조회수', r.bepExact === null ? 'RPM 0 → 계산 불가' : f(i.cost) + ' ÷ ' + f(r.rpmKrw, 4) + ' × 1,000 = ' + f(r.bepExact, 1) + ' → 올림', r.bepViews === null ? '-' : S.fmtViews(r.bepViews)],
+      ['손익분기점 편당', r.bepViews === null ? '-' : f(r.bepViews) + ' ÷ ' + f(i.videos, 2) + ' → 올림', r.bepPerVideo === null ? '-' : S.fmtViews(r.bepPerVideo)],
+      ['목표 달성 월 조회수', r.targetExact === null ? 'RPM 0 → 계산 불가' : '(' + f(i.cost) + ' + ' + f(i.target) + ') ÷ ' + f(r.rpmKrw, 4) + ' × 1,000 = ' + f(r.targetExact, 1) + ' → 올림', r.targetViews === null ? '-' : S.fmtViews(r.targetViews)],
+      ['목표 달성 편당', r.targetViews === null ? '-' : f(r.targetViews) + ' ÷ ' + f(i.videos, 2) + ' → 올림', r.targetPerVideo === null ? '-' : S.fmtViews(r.targetPerVideo)]
+    ];
+    $('checkBody').innerHTML = rows.map(function (x) { return row([esc(x[0]), '<span class="formula">' + esc(x[1]) + '</span>', esc(x[2])], L); }).join('');
+  }
+
+  function renderCompare(r, st) {
+    var L = ['플랫폼 · 국가', '가정 RPM', '100만 회 수익', '고정비 회수 조회수'], html = '';
+    Object.keys(S.RPM_PRESETS).forEach(function (p) {
+      Object.keys(S.RPM_PRESETS[p].regions).forEach(function (rg) {
+        var rpm = S.RPM_PRESETS[p].regions[rg];
+        var c = S.calc({ views: 1000000, videos: 1, rpm: rpm, fx: r.input.fx, cost: r.input.cost, target: 0 });
+        html += row([esc(S.RPM_PRESETS[p].label + ' · ' + S.REGION_LABELS[rg]), '$' + S.fmtNum(rpm, 3),
+          S.fmtWon(c.grossKrw), c.bepViews === null ? '-' : S.fmtViews(c.bepViews)], L, (p === st.p && rg === st.r) ? 'active' : '');
+      });
+    });
+    $('compareBody').innerHTML = html;
+  }
+
+  function renderScale(r) {
+    var L = ['월 총 조회수', '편당 조회수', '월 총수익', '월 순이익'];
+    $('scaleBody').innerHTML = S.SCALE_TIERS.map(function (t) {
+      var c = S.calc({ views: t, videos: 1, rpm: r.input.rpm, fx: r.input.fx, cost: r.input.cost, target: 0 });
+      return row([S.fmtViews(t), S.fmtViews(S.ceilInt(t / r.input.videos)), S.fmtWon(c.grossKrw), S.fmtSignedWon(c.netKrw)], L);
+    }).join('');
+  }
+
+  /* 천 단위 콤마를 찍으면서 커서 위치 유지 */
+  function onType(k) {
+    var el = inputs[k]; var old = el.value;
+    var caret = el.selectionStart === null ? old.length : el.selectionStart;
+    var sig = old.slice(0, caret).replace(/[^0-9.０-９]/g, '').length;
+    var nv = S.formatTyping(old, DEC[k]);
+    if (nv !== old) {
+      el.value = nv;
+      var pos = 0, cnt = 0;
+      while (pos < nv.length && cnt < sig) { if (/[0-9.]/.test(nv.charAt(pos))) cnt++; pos++; }
+      if (document.activeElement === el) { try { el.setSelectionRange(pos, pos); } catch (e) {} }
+    }
+    syncRange(k);
+    if (k === 'rpm') updateRpmSource();
+    render();
+  }
+
+  S.KEYS.forEach(function (k) {
+    inputs[k].addEventListener('input', function () { onType(k); });
+    inputs[k].addEventListener('blur', function () {
+      var n = S.parseNum(inputs[k].value);
+      if (isFinite(n)) inputs[k].value = S.formatTyping(S.fmtNum(n, DEC[k]), DEC[k]);
+    });
+    ranges[k].addEventListener('input', function () {
+      setField(k, Number(ranges[k].value));
+      render();
+    });
+  });
+  $('platform').addEventListener('change', function () { applyPresetRpm(); render(); });
+  $('region').addEventListener('change', function () { applyPresetRpm(); render(); });
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function (b) {
+    b.addEventListener('click', function () {
+      var sc = S.SCENARIOS[b.getAttribute('data-preset')];
+      $('platform').value = sc.p; $('region').value = sc.r;
+      ['views', 'videos', 'cost', 'target'].forEach(function (k) { setField(k, sc[k]); });
+      applyPresetRpm();
+      render();
+      flash('예시 시나리오를 넣었어요. 숫자는 모두 가정값이에요.');
+    });
+  });
+
+  function load(st) {
+    $('platform').value = st.p; $('region').value = st.r;
+    S.KEYS.forEach(function (k) { setField(k, st[k]); });
+  }
+
+  var toastTimer = null;
+  function flash(msg) {
+    $('toast').textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $('toast').textContent = ''; }, 4000);
+  }
+
+  $('resetBtn').addEventListener('click', function () {
+    load(S.fromQuery(''));
+    render();
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    flash('기본값(가정값)으로 되돌렸어요.');
+  });
+
+  $('shareBtn').addEventListener('click', function () {
+    var url = location.href.split('?')[0].split('#')[0] + S.toQuery(state());
+    try { history.replaceState(null, '', location.pathname + S.toQuery(state())); } catch (e) {}
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      flash(ok ? '결과 링크를 복사했어요.' : '복사가 안 돼요. 주소창의 링크를 직접 복사해 주세요.');
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { flash('결과 링크를 복사했어요.'); }, fallback);
+    } else { fallback(); }
+  });
+
+  /* 테마 */
+  var themeBtn = $('themeBtn');
+  function applyTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    if (save) { try { localStorage.setItem('shortsrpm-theme', t); } catch (e) {} }
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  themeBtn.addEventListener('click', function () {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+
+  /* 제휴 카드 */
+  if (AFFILIATE.url) {
+    var a = $('affLink');
+    a.href = AFFILIATE.url; a.target = '_blank';
+    a.textContent = AFFILIATE.cta || '자세히 보기';
+    if (AFFILIATE.name) $('affName').textContent = AFFILIATE.name;
+    if (AFFILIATE.desc) $('affDesc').textContent = AFFILIATE.desc;
+  } else {
+    $('affLink').addEventListener('click', function (e) { e.preventDefault(); });
+    $('affLink').setAttribute('aria-disabled', 'true');
+  }
+
+  /* 모바일 요약 막대: 결과 카드가 화면 밖일 때만 */
+  var mini = $('mini');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (en) { mini.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0); });
+    }).observe($('result'));
+  }
+  mini.addEventListener('click', function (e) {
+    e.preventDefault();
+    $('result').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  load(S.fromQuery(location.search));
+  render();
+})();
+</script>
+</body>
+</html>
