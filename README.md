@@ -53,5 +53,5 @@ GitHub Pages용 정적 페이지 1장(index.html, CSS·JS 인라인). 외부 요
 
 ## 배포 3단계
 1. 저장소: GitHub에서 공개 저장소 `shortsrpm`을 만들고, 이 폴더의 필수 파일(.nojekyll 포함)을 저장소 맨 위에 올려요.
-2. Pages: 저장소 Settings → Pages → Build and deployment에서 "Deploy from a branch", `main` / `(root)` 저장. 몇 분 뒤 주소가 열리는지, 결과 링크 복사·다크 모드가 되는지 휴대폰에서 확인해요.
+2. Pages(완료, 2026-12-16): **https://moonjun-hyeok.github.io/shortsrpm/** 에서 열려요. 이 저장소는 `gh-pages` 브랜치를 소스로 배포 중이에요(build_type legacy, .nojekyll 적용). 글을 고칠 때는 `main`에 커밋한 뒤 `git push origin main:gh-pages`로 `gh-pages`도 같이 밀어 주세요.
 3. Search Console: URL 접두어 속성으로 `https://<사용자명>.github.io/shortsrpm/` 추가 → HTML 태그 방식이면 index.html `<head>`에 받은 meta 태그를 넣어 다시 올리고 확인 → Sitemaps에 `sitemap.xml` 제출 → URL 검사에서 색인 생성 요청.
