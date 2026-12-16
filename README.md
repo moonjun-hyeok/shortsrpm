@@ -15,7 +15,7 @@ GitHub Pages용 정적 페이지 1장(index.html, CSS·JS 인라인). 외부 요
 
 ## 배포 전 바꿀 곳
 1. 주소: 2탄과 같은 `https://moonjun-hyeok.github.io/shortsrpm/`로 가정했어요. 다르면 index.html의 canonical·og:url·og:image·twitter:image·JSON-LD url, robots.txt, sitemap.xml을 모두 바꾸세요 (index.html 위쪽 TODO 주석).
-2. 제휴: 승인 뒤 index.html 스크립트의 `var AFFILIATE = { url: '', name: '', desc: '', cta: '' };`만 채우면 결과 카드 안 자리 표시가 실제 링크로 바뀌어요(새 창, rel="sponsored nofollow noopener" 유지).
+2. 제휴(연결 완료): 결과 카드의 제휴 링크는 **이미 연결돼 있어요** — ElevenLabs PartnerStack 제휴 링크(`https://try.elevenlabs.io/35iqrg26cdrz`, 2026-12-13 발급)가 결과 카드 `#affLink` 버튼에 들어 있고, 결과 카드 스크립트 맨 위 `AFFILIATE` 객체와 같은 값이에요. 링크를 바꿀 때는 `AFFILIATE` 객체(url·name·desc·cta)와 `#affLink`의 href를 같이 바꾸세요(새 창, rel="sponsored nofollow noopener" 유지).
 3. 가정값: RPM 표·기본값·예시 시나리오는 `SHORTSRPM` 맨 위 `DEFAULTS`, `RPM_PRESETS`, `SCENARIOS`에 있어요. 모두 초안의 가정값이고 출처 확인 전이에요.
 
 ## 원화 반올림 규칙
@@ -48,7 +48,7 @@ GitHub Pages용 정적 페이지 1장(index.html, CSS·JS 인라인). 외부 요
 | 반응형·인쇄 | 표 가로 스크롤 | 좁은 화면에서 표를 카드처럼 쌓아 가로 스크롤 0, safe-area, 인쇄 시 결과 카드만 |
 | SEO | SoftwareApplication, FAQ 4개, 예시 주소 | WebApplication + FAQPage, FAQ 8개(화면과 같은 글), OG 이미지·Twitter 카드, robots·sitemap, 아이콘(404 방지) |
 | 외부 요청 | 없음(보장 장치 없음) | CSP로 외부 연결 차단 |
-| 제휴 | 헤더 아래 특정 브랜드 버튼, rel="noopener sponsored" | 결과 카드 안 자리 표시 1개, rel="sponsored nofollow noopener", 대가성 고지 |
+| 제휴 | 헤더 아래 특정 브랜드 버튼, rel="noopener sponsored" | 결과 카드 안 제휴 카드 1개(ElevenLabs PartnerStack 링크 연결, 2026-12-13), rel="sponsored nofollow noopener", 대가성 고지 |
 | 문구 | 제목에 플랫폼 상표, "2026-12-15 확인 기준", "RPM 2~3배" 등 근거 없는 수치 | 제목·헤더 상표 제거, 모든 수치에 '가정값·수정 가능', 근거 없는 문구 삭제, 광고 자리 상자 삭제 |
 
 ## 배포 3단계
